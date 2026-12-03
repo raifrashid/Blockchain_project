@@ -2,14 +2,14 @@
 pragma solidity ^0.8.20;
 
 // STEP BY STEP: ERC20 + Ownable + Pause / Freeze, ek hi file me
-// Ye learning file hai - assignment wala FaizyToken alag hai.
+// Ye learning file hai - assignment wala RaifToken alag hai.
 // Pause = poora token rok do, koi transfer nahi kar sakta.
 // Freeze = sirf ek account rok do, baaki sab transfer kar sakte hain.
 
 contract LearnPausableToken {
     // ============ 1. DATA (state variables) ============
-    string public name = "Faizy Token";
-    string public symbol = "FAIZY";
+    string public name = "Raif Token";
+    string public symbol = "RFT";
     uint8 public decimals = 18;
     uint256 public totalSupply;
     address public owner;
@@ -135,7 +135,7 @@ contract LearnPausableToken {
         emit OwnershipTransferred(oldOwner, newOwner);
     }
 
-    // WARNING: mat dabana, owner hamesha ke liye khatam ho jayega
+    // WARNING: owner hamesha ke liye khatam ho jayega
     function renounceOwnership() public onlyOwner {
         address oldOwner = owner;
         owner = address(0);

@@ -1,36 +1,66 @@
-# Assignment 12 — delegatecall()
+## Foundry
 
-**Status: DONE — run ho gaya (2026-11-28), tests pass**
+**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
 
-`delegatecall()` `call()` jaisa hai, lekin farq ye hai: **code dusre contract ka chalta hai, lekin storage aur msg.sender CALLER ke hote hain**. Isi liye proxy contracts mein use hota hai.
+Foundry consists of:
 
-## Files
+- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
+- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
+- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
+- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
 
-- `Logic.sol` — implementation contract; `setNumber` aur `setMessage` rakhta hai.
-- `Proxy.sol` — delegatecall se Logic ka code chalata hai; storage Proxy ki hoti hai.
-- `delegatecall-demo.js` — Anvil par deploy + test karta hai (ethers v6).
+## Documentation
 
-## Run karna
+https://book.getfoundry.sh/
 
-1. `foundry-signing` mein `src/Logic.sol` aur `src/Proxy.sol` copy karo, `script/delegatecall-demo.js` copy karo.
-2. `forge build` chalao.
-3. Alag terminal mein `anvil` chalao.
-4. `node.exe script/delegatecall-demo.js` chalao.
+## Usage
 
-## Expected output
+### Build
 
-- Proxy number: **42**, Logic number: **0** (number Proxy ke storage mein badla, Logic ke mein nahi)
-- Proxy message: **"Hello"**, Logic message: **""** (khali)
+```shell
+$ forge build
+```
 
-## Result (2026-11-28, anvil chain 31337)
+### Test
 
-- Logic: 0x5FC8d32690cc91D4c39d9d3abcBD16989F875707
-- Proxy: 0x0165878A594ca255338adfa4d48449f69242Eb8F
-- Test 1 — Proxy number: 42 ✅, Logic number: 0 ✅
-- Test 2 — Proxy message: Hello ✅, Logic message: (khali) ✅
+```shell
+$ forge test
+```
 
-## Samajhna
+### Format
 
-Proxy ne `setNumber(42)` call kiya — code Logic ka chala, lekin number Proxy ke storage mein likha gaya. Logic ka apna number 0 hi raha. Yehi delegatecall hai: **code udhaar, storage apni**. Isi par UUPS proxy banta hai. Ghalat storage layout se storage corrupt ho sakti hai, is liye Proxy aur Logic ke shared slots (number, message) aik jaise rakhe hain.
+```shell
+$ forge fmt
+```
 
-Sir ko batane ke liye (2 lines): `delegatecall` mein dusre contract ka code chalta hai lekin storage hamari hoti hai — is liye proxy upgradeable contracts isi par bante hain. Ghalat use se storage corrupt ho sakti hai, is liye layout same rakhna zaroori hai.
+### Gas Snapshots
+
+```shell
+$ forge snapshot
+```
+
+### Anvil
+
+```shell
+$ anvil
+```
+
+### Deploy
+
+```shell
+$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+```
+
+### Cast
+
+```shell
+$ cast <subcommand>
+```
+
+### Help
+
+```shell
+$ forge --help
+$ anvil --help
+$ cast --help
+```

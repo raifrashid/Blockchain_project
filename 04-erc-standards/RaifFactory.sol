@@ -65,8 +65,8 @@ contract ProjectShop is Ownable {
     }
 }
 
-// KirdarFactory — aik call mein poora project (token + NFT + shop) bana deta hai
-contract KirdarFactory {
+// RaifFactory — aik call mein poora project (token + NFT + shop) bana deta hai
+contract RaifFactory {
     struct ProjectParams {
         string tokenName;
         string tokenSymbol;

@@ -7,8 +7,9 @@ import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 // EIP-712 — Typed Structured Data Signing.
 // EIP-191 se farq: yahan sirf text nahi, aik STRUCTURED message (struct) sign hota hai.
 // Domain (name, version, chainId, contract) + struct hash = digest, us par signature.
+// Domain name: "RaifMail", version: "1"
 contract EIP712Verify is EIP712 {
-    constructor() EIP712("FaizyMail", "1") {}
+    constructor() EIP712("RaifMail", "1") {}
 
     struct Mail {
         address from;

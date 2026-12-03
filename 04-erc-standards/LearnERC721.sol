@@ -2,8 +2,8 @@
 pragma solidity ^0.8.20;
 
 // STEP BY STEP: ERC721 (NFT) + Ownable + Pause / Freeze, ek hi file me
-// Ye learning file hai - assignment wala FaizyToken alag hai.
-// ERC20 me har token ek jaisa hota hai, 100 FAIZY = 100 FAIZY.
+// Ye learning file hai - assignment wala RaifToken alag hai.
+// ERC20 me har token ek jaisa hota hai, 100 RFT = 100 RFT.
 // ERC721 me har token UNIQUE hota hai, har NFT ka apna tokenId hota hai.
 // Jaise har ghar ka apna address hota hai, har NFT ka apna tokenId hota hai.
 
@@ -13,8 +13,8 @@ interface IERC721Receiver {
 
 contract LearnERC721 {
     // ============ 1. DATA ============
-    string public name = "Faizy NFT";
-    string public symbol = "FAIZY";
+    string public name = "Raif NFT";
+    string public symbol = "RFT";
     uint256 public totalSupply;
     uint256 public nextTokenId = 1;
     address public owner;

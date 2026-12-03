@@ -1,7 +1,66 @@
-# Assignment 1 — Blockchain Fundamentals
+## Foundry
 
-**Status: DONE (theory)**
+**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
 
-Blockchain, Bitcoin, Ethereum — theory only, koi code nahi.
+Foundry consists of:
 
-Sir ko batane ke liye (2 lines): Blockchain ek decentralised ledger hai — har block mein transactions hoti hain, aur blocks hash se jure hote hain. Bitcoin pehla use-case tha (digital money), Ethereum ne smart contracts add kiye (code jo blockchain par chalta hai).
+- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
+- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
+- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
+- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+
+## Documentation
+
+https://book.getfoundry.sh/
+
+## Usage
+
+### Build
+
+```shell
+$ forge build
+```
+
+### Test
+
+```shell
+$ forge test
+```
+
+### Format
+
+```shell
+$ forge fmt
+```
+
+### Gas Snapshots
+
+```shell
+$ forge snapshot
+```
+
+### Anvil
+
+```shell
+$ anvil
+```
+
+### Deploy
+
+```shell
+$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+```
+
+### Cast
+
+```shell
+$ cast <subcommand>
+```
+
+### Help
+
+```shell
+$ forge --help
+$ anvil --help
+$ cast --help
+```

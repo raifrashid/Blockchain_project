@@ -7,7 +7,7 @@ contract LearnTypes {
     uint256 public myUint = 42;
     int256 public myInt = -10;
     // Text
-    string public myString = "Hello Faizy";
+    string public myString = "Hello Raif";
     // True / False
     bool public myBool = true;
     // Address (wallet / contract ka pata)

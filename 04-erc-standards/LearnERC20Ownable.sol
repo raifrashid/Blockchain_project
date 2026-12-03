@@ -4,13 +4,14 @@ pragma solidity ^0.8.20;
 // STEP BY STEP: ERC20 + Ownable, dono ek hi file me
 // Ye learning file hai - har function ka code yahan likha hai,
 // taake tum dekh sako ke andar kya ho raha hai.
-// Assignment wala FaizyToken OpenZeppelin use karta hai,
+// Assignment wala RaifToken OpenZeppelin use karta hai,
 // ye wala usi ka manual version hai, samajhne ke liye.
+// Token: naam "Raif Token", symbol "RFT", 18 decimals
 
 contract LearnERC20Ownable {
     // ============ 1. DATA (state variables) ============
-    string public name = "Faizy Token";
-    string public symbol = "FAIZY";
+    string public name = "Raif Token";
+    string public symbol = "RFT";
     uint8 public decimals = 18;
     uint256 public totalSupply;
     address public owner;
@@ -37,7 +38,7 @@ contract LearnERC20Ownable {
     // Deploy ke waqt ek dafa chalta hai, deployer owner ban jata hai
     constructor() {
         owner = msg.sender;
-        // Supply 0 hai - mint alag se karna hai, jaise FaizyToken me hai
+        // Supply 0 hai - mint alag se karna hai, jaise RaifToken me hai
     }
 
     // ============ 6. ERC20 - READ (view, neele) ============

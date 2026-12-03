@@ -8,13 +8,13 @@ interface ILearnERC721 {
     function mint(address to, string memory uri) external returns (uint256);
 }
 
-// TokenToNFT — Kirdar shop.
-// User 5 FAIZY de kar 1 NFT khareedta hai.
-// Rate: 100 FAIZY = 0.001 ETH (1 ETH = 100,000 FAIZY).
+// TokenToNFT — RaifMarket shop.
+// User 5 RFT de kar 1 NFT khareedta hai.
+// Rate: 100 RFT = 0.001 ETH (1 ETH = 100,000 RFT).
 contract TokenToNFT is Ownable {
     IERC20 public token;
     ILearnERC721 public nft;
-    uint256 public constant NFT_PRICE = 5 * 10 ** 18; // 5 FAIZY
+    uint256 public constant NFT_PRICE = 5 * 10 ** 18; // 5 RFT
     uint256 public constant TOKENS_PER_ETH = 100000;
 
     event TokensBought(address indexed buyer, uint256 ethAmount, uint256 tokenAmount);
@@ -25,7 +25,7 @@ contract TokenToNFT is Ownable {
         nft = ILearnERC721(_nft);
     }
 
-    // ETH de kar FAIZY khareedo
+    // ETH de kar RFT khareedo
     function buyTokens() external payable {
         require(msg.value > 0, "Send ETH to buy tokens");
         uint256 amount = (msg.value * TOKENS_PER_ETH * 10 ** 18) / 1 ether;
@@ -34,7 +34,7 @@ contract TokenToNFT is Ownable {
         emit TokensBought(msg.sender, msg.value, amount);
     }
 
-    // 5 FAIZY de kar 1 NFT khareedo (pehle approve karna hoga)
+    // 5 RFT de kar 1 NFT khareedo (pehle approve karna hoga)
     function buyNFT(string memory uri) external {
         require(token.transferFrom(msg.sender, address(this), NFT_PRICE), "Token payment failed");
         uint256 tokenId = nft.mint(msg.sender, uri);
@@ -47,7 +47,7 @@ contract TokenToNFT is Ownable {
         require(success, "ETH withdraw failed");
     }
 
-    // Shop mein phanse FAIZY nikalna (sirf owner)
+    // Shop mein phanse RFT nikalna (sirf owner)
     function withdrawTokens() external onlyOwner {
         uint256 balance = token.balanceOf(address(this));
         require(token.transfer(owner(), balance), "Token withdraw failed");

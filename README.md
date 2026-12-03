@@ -11,7 +11,7 @@ Har assignment ka kuch dikhane layak hai: deployed contract, passing test, ya li
 | 01 | Blockchain Fundamentals (Blockchain, Bitcoin, Ethereum) | DONE — theory |
 | 02 | Solidity Programming (Fundamentals, Smart Contract Development) | DONE |
 | 03 | Fund Me Contract | DONE — Sepolia deployed + verified |
-| 04 | ERC Standards | ERC20 DONE; Kirdar NFT buy flow mein issues (v2 bug, v3 dead) — theek karna hai |
+| 04 | ERC Standards | ERC20 DONE (RaifToken / RFT); Raif NFT buy flow mein issues (v2 bug, v3 dead) — theek karna hai |
 | 05 | Foundry (environment, testing, deployment) | DONE |
 | 06 | Lottery Contract | DONE — 4 raffles fulfilled; 4-player redraw PARKED |
 | 07 | Multisignature Wallet | Remix version PASSED; Sepolia deploy pending |
@@ -52,5 +52,5 @@ Private key **64 hex characters** ki hoti hai (0x ke saath 66). **42 characters 
 
 - Remix (new UI v2.6.14): koi "At Address" button nahi — Deploy panel → **Deployed Contracts** tab → **+ Add Contract** → address paste karo → **Add**.
 - WSL mein `node` nahi milta to `node.exe` use karo (Windows Node v24.16.0).
-- `forge`/`cast` na mile to pehle: `export PATH="$PATH:/home/faizan/.foundry/bin"`
+- `forge`/`cast` na mile to pehle: `export PATH="$PATH:/home/raif/.foundry/bin"`
 - Private keys kabhi chat mein paste nahi karni — sirf terminal ya `.env` file mein.

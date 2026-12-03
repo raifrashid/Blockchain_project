@@ -1,31 +1,66 @@
-# Assignment 11 — call() (Low-Level Call)
+## Foundry
 
-**Status: DONE — run ho gaya (2026-11-28), teeno tests pass**
+**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
 
-`call()` low-level function hai — kisi bhi contract ko call karo, ETH bhi bhej sakte ho, aur koi bhi data bhej sakte ho. Return karta hai `(bool success, bytes memory data)`.
+Foundry consists of:
 
-## Contracts
+- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
+- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
+- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
+- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
 
-- `Receiver.sol` — `number`, `message`, `setNumber`, `setMessage`, `receive() payable`
-- `CallDemo.sol` — `sendEth` (ETH bhejta hai), `callSetNumber` (42 set karta hai), `callSetMessage` ("Hello" set karta hai)
+## Documentation
 
-## Run karna
+https://book.getfoundry.sh/
 
-1. `forge build` (foundry-signing project mein)
-2. Alag terminal mein `anvil`
-3. `node script/call-demo.js` (ya `node.exe` WSL mein)
+## Usage
 
-**Expected output:**
-- Test 1 — Receiver balance: 0.1 ETH
-- Test 2 — Receiver number: 42
-- Test 3 — Receiver message: Hello
+### Build
 
-## Result (2026-11-28, anvil chain 31337)
+```shell
+$ forge build
+```
 
-- Receiver: 0x5FbDB2315678afecb367f032d93F642f64180aa3
-- CallDemo: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
-- Test 1 — Receiver balance: 0.1 ETH ✅
-- Test 2 — Receiver number: 42 ✅
-- Test 3 — Receiver message: Hello ✅
+### Test
 
-Sir ko batane ke liye (2 lines): `call()` se hum kisi bhi contract ka function call kar sakte hain aur saath ETH bhi bhej sakte hain — ye low-level hai, is liye success check karna zaroori hai. Demo mein CallDemo ne Receiver ko ETH bheja aur us ka number aur message set kiya.
+```shell
+$ forge test
+```
+
+### Format
+
+```shell
+$ forge fmt
+```
+
+### Gas Snapshots
+
+```shell
+$ forge snapshot
+```
+
+### Anvil
+
+```shell
+$ anvil
+```
+
+### Deploy
+
+```shell
+$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+```
+
+### Cast
+
+```shell
+$ cast <subcommand>
+```
+
+### Help
+
+```shell
+$ forge --help
+$ anvil --help
+$ cast --help
+```

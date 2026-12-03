@@ -1,16 +1,66 @@
-# Assignment 3 — Fund Me Contract
+## Foundry
 
-**Status: DONE — Sepolia deployed + verified**
+**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
 
-Crowdfunding contract: log ETH bhejte hain (minimum USD value, Chainlink price feed se), owner withdraw karta hai.
+Foundry consists of:
 
-- **Deployed (Sepolia):** `0xc2553fc62aeDa1159Aa7b1606B1Ca0111700C4Bb` (block 12139944)
-- **Verified:** Sourcify + Blockscout
-- **Price feed:** Sepolia Chainlink ETH/USD `0x694AA1769357215DE4F77645D6Fb77aD6dCa06f` (constructor mein hardcoded — is liye Remix VM par nahi chalta, sirf Sepolia par)
-- **Test:** Fund SUCCEEDED (Account 2, 0.01 Sepolia ETH); withdraw SUCCEEDED (dusri try mein — pehli dafa Value box mein 0.01 ETH reh gaya tha, withdraw() payable nahi hai)
+- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
+- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
+- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
+- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
 
-**Review se pehle:** `forge test` dobara chalana hai.
+## Documentation
 
-**Code:** ye contract Patrick Collins ke course (Cyfrin Updraft, Section 4) se hai — `foundry-fund-me` project mein hai (`~/foundry-fund-me` laptop par). Is folder mein copy karna baaki hai.
+https://book.getfoundry.sh/
 
-Sir ko batane ke liye (2 lines): FundMe ek crowdfunding contract hai — log ETH bhejte hain, Chainlink price feed check karta hai ke minimum USD value poori hai ya nahi. Sirf owner withdraw kar sakta hai, aur withdraw ke waqt Value box khaali hona chahiye.
+## Usage
+
+### Build
+
+```shell
+$ forge build
+```
+
+### Test
+
+```shell
+$ forge test
+```
+
+### Format
+
+```shell
+$ forge fmt
+```
+
+### Gas Snapshots
+
+```shell
+$ forge snapshot
+```
+
+### Anvil
+
+```shell
+$ anvil
+```
+
+### Deploy
+
+```shell
+$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+```
+
+### Cast
+
+```shell
+$ cast <subcommand>
+```
+
+### Help
+
+```shell
+$ forge --help
+$ anvil --help
+$ cast --help
+```

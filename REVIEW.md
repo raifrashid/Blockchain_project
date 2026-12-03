@@ -22,12 +22,12 @@ Bootcamp ki saari assignments ka aik jagah summary: status, addresses, result, a
 - **Result:** Fund (0.01 ETH) ✅, Withdraw ✅
 - **Samajh:** FundMe mein log ETH bhejte hain, Chainlink se dollar rate check hota hai ke kam se kam $5 hon, aur sirf owner paisa nikal sakta hai.
 
-## 4 — ERC Standards (ERC20 + ERC721 + Kirdar)
+## 4 — ERC Standards (ERC20 + ERC721 + Raif)
 
 - **Status:** DONE (code GitHub par hai)
-- **Files:** FaizyToken.sol, LearnERC20Only.sol, LearnERC20Ownable.sol, LearnOwnableOnly.sol, LearnPausableToken.sol, LearnERC721.sol, TokenToNFT.sol, KirdarFactory.sol
-- **Sepolia:** FaizyToken 0x32Df11F06766d12ed14159EaC18159dA6b64DDb4, LearnERC721 0x70F55B336856e005B5d7827241c0F8C554e3e8be, TokenToNFT v2 0x884467C2fd07a392ba5BE3c224dd18300Dc0b961
-- **Samajh:** ERC20 token (paisa) aur ERC721 NFT (unique cheez) banaye. TokenToNFT mein 5 FAIZY de kar 1 NFT milta hai — Kirdar project isi par bana hai.
+- **Files:** RaifToken.sol, LearnERC20Only.sol, LearnERC20Ownable.sol, LearnOwnableOnly.sol, LearnPausableToken.sol, LearnERC721.sol, TokenToNFT.sol, RaifFactory.sol
+- **Sepolia:** RaifToken 0x32Df11F06766d12ed14159EaC18159dA6b64DDb4, LearnERC721 0x70F55B336856e005B5d7827241c0F8C554e3e8be, TokenToNFT v2 0x884467C2fd07a392ba5BE3c224dd18300Dc0b961
+- **Samajh:** ERC20 token (paisa) aur ERC721 NFT (unique cheez) banaye. TokenToNFT mein 5 RFT de kar 1 NFT milta hai — Raif project isi par bana hai.
 
 ## 5 — Foundry
 
@@ -60,7 +60,7 @@ Bootcamp ki saari assignments ka aik jagah summary: status, addresses, result, a
 
 - **Status:** Demo ready, verify() confirm karna baaki hai
 - **File:** EIP191Verify.sol
-- **Test:** message "Hello Faizy", signer 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (test account)
+- **Test:** message "Hello Raif", signer 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (test account)
 - **Samajh:** EIP-191 mein banda apne wallet se message par sign karta hai (bina gas ke), aur contract signature se check karta hai ke sign kisne kiya — jaise kisi kagaz par dastakhat check karna.
 
 ## 9 — EIP-712 (Typed Data Sign)

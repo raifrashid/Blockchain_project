@@ -4,10 +4,10 @@ pragma solidity ^0.8.20;
 // SEPARATELY - PART 1: Sirf ERC20, Ownable nahi hai
 // Is me koi owner nahi, koi onlyOwner nahi
 // Mint koi bhi kar sakta hai - sirf seekhne ke liye
-
+// Raif ERC20 token: naam "Raif Token", symbol "RFT", 18 decimals
 contract LearnERC20Only {
-    string public name = "Faizy Token";
-    string public symbol = "FAIZY";
+    string public name = "Raif Token";
+    string public symbol = "RFT";
     uint8 public decimals = 18;
     uint256 public totalSupply;
 

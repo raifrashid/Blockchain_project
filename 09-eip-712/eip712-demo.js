@@ -14,7 +14,7 @@ async function main() {
   const signer = await provider.getSigner(0);
   const from = await signer.getAddress();
   const to = await provider.getSigner(1).then((s) => s.getAddress());
-  const content = "Hello Faizy, EIP-712!";
+  const content = "Hello Raif, EIP-712!";
 
   const artifact = JSON.parse(
     fs.readFileSync(path.join(__dirname, "../out/EIP712Verify.sol/EIP712Verify.json"), "utf8")
@@ -26,9 +26,9 @@ async function main() {
   const verifierAddr = await verifier.getAddress();
   console.log("EIP712Verify deployed:", verifierAddr);
 
-  // Domain — contract ke constructor se match kare (name "FaizyMail", version "1")
+  // Domain — contract ke constructor se match kare (name "RaifMail", version "1")
   const domain = {
-    name: "FaizyMail",
+    name: "RaifMail",
     version: "1",
     chainId: 31337,
     verifyingContract: verifierAddr,
